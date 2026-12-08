@@ -38,4 +38,7 @@ jobs:
           node-version: '20'
       - name: Authenticate to npm
         run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN_CICD }}" > ~/.npmrc
-    
+      - name: Publish to npm
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_CICD }}
